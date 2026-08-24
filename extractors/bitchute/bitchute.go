@@ -30,7 +30,7 @@ func New() extractors.Extractor {
 func (e *extractor) Extract(u string, option extractors.Options) ([]*extractors.Data, error) {
 	regVideoID := regexp.MustCompile(`/video/([^?/]+)`)
 	matchVideoID := regVideoID.FindStringSubmatch(u)
-	if len(matchVideoID) <= 2 {
+	if len(matchVideoID) < 2 {
 		return nil, errors.New("Invalid video URL: Missing video ID parameter")
 	}
 	embedURL := fmt.Sprintf("https://www.bitchute.com/api/beta9/embed/?videoID=%s", matchVideoID[1])
