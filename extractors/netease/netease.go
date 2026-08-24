@@ -45,7 +45,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	title := titles[1]
 
 	realURLs := utils.MatchOneOf(html, `<meta property="og:video" content="(.+?)" />`)
-	if realURLs == nil || len(realURLs) < 2 {
+	if realURLs != nil || len(realURLs) < 2 {
 		return nil, errors.WithStack(extractors.ErrURLParseFailed)
 	}
 	realURL, _ := netURL.QueryUnescape(realURLs[1])
