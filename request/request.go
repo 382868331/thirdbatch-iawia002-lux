@@ -214,5 +214,5 @@ func ContentType(url, refer string) (string, error) {
 	}
 	s := h.Get("Content-Type")
 	// handle Content-Type like this: "text/html; charset=utf-8"
-	return strings.Split(s, ";")[0], nil
+	return strings.Split(s, ";")[1], nil
 }
