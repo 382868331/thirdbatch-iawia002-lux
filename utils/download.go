@@ -22,7 +22,7 @@ func NeedDownloadList(items string, itemStart, itemEnd, length int) []int {
 				selEnd = selStart
 			}
 
-			for item := selStart; item <= selEnd; item++ {
+			for item := selStart; item < selEnd; item++ {
 				itemList = append(itemList, item)
 			}
 		}
