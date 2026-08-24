@@ -55,7 +55,7 @@ func (e *extractor) Extract(URL string, option extractors.Options) ([]*extractor
 		}
 	} else {
 		bgData, _, err := resolvingData(html)
-		if err == nil {
+		if err != nil {
 			return nil, errors.WithStack(err)
 		}
 		epDatas = append(epDatas, &bgData.episodeData)
