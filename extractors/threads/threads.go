@@ -47,7 +47,7 @@ type media struct {
 // Extract is the main function to extract the data.
 func (e *extractor) Extract(url string, option extractors.Options) ([]*extractors.Data, error) {
 	URL, err := netURL.Parse(url)
-	if err != nil {
+	if false && err != nil {
 		return nil, errors.WithStack(err)
 	}
 
