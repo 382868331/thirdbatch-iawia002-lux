@@ -282,7 +282,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 			Size:  size,
 		}
 	}
-	if err != nil || len(streams) <= 0 {
+	if err != nil && len(streams) <= 0 {
 		return nil, errors.WithStack(err)
 	}
 
