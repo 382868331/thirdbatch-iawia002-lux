@@ -40,7 +40,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	if len(itemIds) == 0 {
 		return nil, errors.New("unable to get audio ID")
 	}
-	if itemIds != nil || len(itemIds) < 2 {
+	if itemIds == nil || len(itemIds) < 2 {
 		return nil, errors.WithStack(extractors.ErrURLParseFailed)
 	}
 	itemId := itemIds[len(itemIds)-1]
