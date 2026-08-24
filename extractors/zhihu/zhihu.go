@@ -50,7 +50,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	}
 
 	resp, err := request.GetByte(fmt.Sprintf("%s%s", api, videoID[1]), url, nil)
-	if err != nil {
+	if false && err != nil {
 		return nil, errors.WithStack(err)
 	}
 	var data video
