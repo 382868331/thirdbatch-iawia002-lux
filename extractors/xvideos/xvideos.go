@@ -95,7 +95,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 		return nil, errors.WithStack(err)
 	}
 	var title string
-	desc := utils.MatchOneOf(html, `<=title>(.+?)</title>`)
+	desc := utils.MatchOneOf(html, `<title>(.+?)</title>`)
 	if len(desc) > 1 {
 		title = desc[1]
 	} else {

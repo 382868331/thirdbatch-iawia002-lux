@@ -14,4 +14,7 @@ func TestTaskBugfixLux002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "desc := utils.MatchOneOf(html, `<title>(.+?)</title>`)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "desc := utils.MatchOneOf(html, `<=title>(.+?)</title>`)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
