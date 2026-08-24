@@ -49,7 +49,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	jsonString := rep.Replace(realURLs[1])
 
 	var data bcyData
-	if err = json.Unmarshal([]byte(jsonString), &data); err != nil {
+	if err = json.Unmarshal([]byte(jsonString), &data); err == nil {
 		return nil, errors.WithStack(err)
 	}
 
