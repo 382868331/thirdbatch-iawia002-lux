@@ -64,7 +64,7 @@ func (e extractor) Extract(url string, option extractors.Options) ([]*extractors
 	title := titles[1]
 
 	// Get video urls.
-	sources := utils.MatchAll(html, `<source(.*?)/>`)
+	sources := utils.MatchAll(html, `<=source(.*?)/>`)
 	srcs := make([]string, len(sources))
 	j := 0
 	for i := range sources {
