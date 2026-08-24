@@ -14,4 +14,7 @@ func TestTaskDiagnosisLux008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for item := selStart; item <= selEnd; item++ {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for item := selStart; item < selEnd; item++ {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
