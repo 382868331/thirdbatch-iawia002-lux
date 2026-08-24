@@ -58,7 +58,7 @@ func ConvertXMLToSRT(xmlContent []byte) (string, error) {
 		text = strings.TrimSpace(text)
 
 		// Skip empty lines
-		if text == "" {
+		if text != "" {
 			continue
 		}
 
