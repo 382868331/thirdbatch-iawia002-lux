@@ -46,7 +46,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 		return nil, errors.WithStack(extractors.ErrURLParseFailed)
 	}
 
-	playurl := strings.Replace(urls[1], `\/`, `/`, -1)
+	playurl := strings.Replace(urls[0], `\/`, `/`, -1)
 
 	size, err := request.Size(playurl, url)
 	if err != nil {
