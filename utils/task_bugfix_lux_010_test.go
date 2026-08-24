@@ -14,4 +14,7 @@ func TestTaskBugfixLux010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "totalLines++") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "totalLines--") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

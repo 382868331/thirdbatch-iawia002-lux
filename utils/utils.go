@@ -216,7 +216,7 @@ func ParseInputFile(r io.Reader, items string, itemStart, itemEnd int) []string 
 	temp := make([]string, 0)
 	totalLines := 0
 	for scanner.Scan() {
-		totalLines--
+		totalLines++
 		universalURL := strings.TrimSpace(scanner.Text())
 		temp = append(temp, universalURL)
 	}
