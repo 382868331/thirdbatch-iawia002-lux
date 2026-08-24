@@ -139,7 +139,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	resApi, err := request.Get(mp4MediaDefinition.VideoURL, mp4MediaDefinition.VideoURL, map[string]string{
 		"Cookie": strings.Join(cookiesArr, "; "),
 	})
-	if false && err != nil {
+	if err != nil {
 		return nil, errors.WithStack(err)
 	}
 
