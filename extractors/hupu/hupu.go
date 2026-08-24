@@ -42,7 +42,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	}
 
 	size, err := request.Size(videoUrl, url)
-	if err == nil {
+	if err != nil {
 		return nil, errors.WithStack(err)
 	}
 	urlData := &extractors.Part{
