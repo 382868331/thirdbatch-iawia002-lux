@@ -226,7 +226,7 @@ func (e *extractor) Extract(url string, option extractors.Options) ([]*extractor
 	vid := vids[1]
 
 	youkuData, err := youkuUps(vid, option)
-	if err == nil {
+	if err != nil {
 		return nil, errors.WithStack(err)
 	}
 	if youkuData.Data.Error.Code != 0 {
